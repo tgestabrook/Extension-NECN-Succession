@@ -353,16 +353,19 @@ namespace Landis.Extension.Succession.NECN
             if (SpeciesData.Grass[cohort.Species])
             {
                 ForestFloor.AddFoliageLitter(woodInput + foliarInput, cohort.Species, site);  //  Wood biomass of grass species is transfered to non wood litter. (W.Hotta 2021.12.16)
-                Roots.AddFineRootLitter(Roots.CalculateFineRoot(cohort, (cohort.Data.AdditionalParameters.WoodBiomass + cohort.Data.AdditionalParameters.LeafBiomass) * fractionPartialMortality), cohort, cohort.Species, site);
+                Roots.AddFineRootLitter((cohort.Data.AdditionalParameters.WoodBiomass + cohort.Data.AdditionalParameters.LeafBiomass) * fractionPartialMortality, cohort, cohort.Species, site);
+                //Roots.AddFineRootLitter(Roots.CalculateFineRoot(cohort, (cohort.Data.AdditionalParameters.WoodBiomass + cohort.Data.AdditionalParameters.LeafBiomass) * fractionPartialMortality), cohort, cohort.Species, site);
             }
             else
             {
                 ForestFloor.AddWoodLitter(woodInput, cohort.Species, site);
                 ForestFloor.AddFoliageLitter(foliarInput, cohort.Species, site);
 
-                Roots.AddCoarseRootLitter(Roots.CalculateCoarseRoot(cohort, cohort.Data.AdditionalParameters.WoodBiomass * fractionPartialMortality), cohort, cohort.Species, site);
-                Roots.AddFineRootLitter(Roots.CalculateFineRoot(cohort, cohort.Data.AdditionalParameters.LeafBiomass * fractionPartialMortality), cohort, cohort.Species, site);
-                
+                //Roots.AddCoarseRootLitter(Roots.CalculateCoarseRoot(cohort, cohort.Data.AdditionalParameters.WoodBiomass * fractionPartialMortality), cohort, cohort.Species, site);
+                //Roots.AddFineRootLitter(Roots.CalculateFineRoot(cohort, cohort.Data.AdditionalParameters.LeafBiomass * fractionPartialMortality), cohort, cohort.Species, site);
+                Roots.AddCoarseRootLitter(cohort.Data.AdditionalParameters.WoodBiomass * fractionPartialMortality, cohort, cohort.Species, site);
+                Roots.AddFineRootLitter(cohort.Data.AdditionalParameters.LeafBiomass * fractionPartialMortality, cohort, cohort.Species, site);
+
             }
 
             cohort.Data.AdditionalParameters.WoodBiomass *= 1.0 - fractionPartialMortality;
